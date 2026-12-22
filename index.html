@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mesa do Auditor: Protocolo Tributário — Receita Federal (FGV)</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Institutional Bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-brand">
+        <button id="btn-home" class="brand-btn" title="Voltar à Central da Mesa" aria-label="Voltar à Central da Mesa">
+          <span class="brand-crest" aria-hidden="true">⚖</span>
+          <span class="brand-text">
+            <strong>Mesa do Auditor</strong>
+            <small>Protocolo Tributário · RFB / FGV</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="topbar-career" id="career-badge" aria-live="polite">
+        <span class="career-rank" id="career-rank-title">Estagiário Fiscal</span>
+        <div class="career-meter" title="Domínio Geral dos Assuntos">
+          <div class="career-meter-fill" id="career-meter-fill" style="width: 0%"></div>
+        </div>
+        <span class="career-pct" id="career-pct">0%</span>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Ferramentas da mesa">
+        <button id="btn-vade" class="tool-btn tool-btn-accent" title="Abrir Vade Mecum de Bolso (Tecla V)">
+          <span aria-hidden="true">📖</span>
+          <span>Vade Mecum</span>
+        </button>
+        <button id="btn-review-shortcut" class="tool-btn" title="Abrir Revisão Adaptativa">
+          <span aria-hidden="true">♻</span>
+          <span>Revisão</span>
+          <span class="pill-count" id="due-count-badge">0</span>
+        </button>
+        <button id="btn-audio" class="icon-btn" title="Alternar Som (Tecla M)" aria-pressed="true" aria-label="Alternar Som">🔊</button>
+        <button id="btn-motion" class="icon-btn" title="Alternar Movimento Reduzido" aria-pressed="false" aria-label="Alternar Movimento Reduzido">✨</button>
+        <button id="btn-backup" class="icon-btn" title="Exportar ou Importar Progresso" aria-label="Backup do Progresso">💾</button>
+      </nav>
+    </header>
+
+    <!-- Primary Workspace Stage -->
+    <main id="main-stage" class="main-stage" role="main" tabindex="-1">
+      <!-- Populated dynamically by app.js -->
+    </main>
+
+    <!-- Vade Mecum Slide-Over Drawer -->
+    <aside id="vade-drawer" class="drawer" aria-hidden="true" role="dialog" aria-label="Vade Mecum de Bolso">
+      <div class="drawer-header">
+        <div>
+          <h2>Vade Mecum de Bolso</h2>
+          <p class="drawer-sub">Apenas normas, súmulas e notas presentes nos PDFs estudados</p>
+        </div>
+        <button id="btn-close-vade" class="icon-btn" aria-label="Fechar Vade Mecum">✕</button>
+      </div>
+      <div class="drawer-search-row">
+        <input type="search" id="vade-search" placeholder="Buscar artigo, súmula, taxa, COSIP, OAB..." aria-label="Buscar no Vade Mecum" />
+      </div>
+      <div class="drawer-tabs" id="vade-tabs" role="tablist"></div>
+      <div class="drawer-body" id="vade-body"></div>
+    </aside>
+    <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+    <!-- Backup Modal -->
+    <div id="backup-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-label="Backup de Progresso">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Progresso &amp; Extensibilidade</h3>
+          <button id="btn-close-backup" class="icon-btn" aria-label="Fechar">✕</button>
+        </div>
+        <p class="modal-desc">
+          Seu progresso é salvo automaticamente por <code>moduleId</code>, <code>topicId</code> e <code>caseId</code>.
+          Quando novos PDFs forem adicionados, seus dados anteriores permanecem intactos.
+        </p>
+        <div class="backup-actions">
+          <button id="btn-export-save" class="btn btn-primary">Baixar Backup (.json)</button>
+          <label class="btn btn-secondary file-label">
+            Importar Backup (.json)
+            <input type="file" id="input-import-save" accept=".json,application/json" hidden />
+          </label>
+          <button id="btn-reset-save" class="btn btn-danger-ghost">Reiniciar Progresso Local</button>
+        </div>
+        <div id="backup-status" class="backup-status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- Live Accessibility Announcer -->
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <!-- Engine Layer -->
+  <script src="src/engine/registry.js"></script>
+  <script src="src/engine/storage.js"></script>
+  <script src="src/engine/srs.js"></script>
+  <script src="src/engine/audio.js"></script>
+
+  <!-- Pluggable Content Modules (Add future PDF modules right here!) -->
+  <script src="src/content/mod_01_conceito_classificacao.js"></script>
+
+  <!-- UI Layer -->
+  <script src="src/ui/vadeMecum.js"></script>
+  <script src="src/ui/guidedRenderer.js"></script>
+  <script src="src/ui/deskRenderer.js"></script>
+  <script src="src/ui/app.js"></script>
+</body>
+</html>
